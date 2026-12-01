@@ -16,6 +16,7 @@ public class HobbiesController(AppDbContext context) : ControllerBase
         {
             return await context.Hobbies
                 .AsNoTracking()
+                .OrderBy(item => item.Id)
                 .Take(5)
                 .ToListAsync();
         }

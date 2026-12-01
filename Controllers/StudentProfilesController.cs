@@ -16,6 +16,7 @@ public class StudentProfilesController(AppDbContext context) : ControllerBase
         {
             return await context.StudentProfiles
                 .AsNoTracking()
+                .OrderBy(student => student.Id)
                 .Take(5)
                 .ToListAsync();
         }
